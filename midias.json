@@ -2,8 +2,6 @@
   "versao": "1.0.0",
   "aberto_id": null,
   "medias": [
-    
-   { "tipo": "video", "src": "https://raw.githubusercontent.com/vaideboaroger-dotcom/radiovdb/main/fita.mp4" },
-   { "tipo": "video", "src": "https://raw.githubusercontent.com/vaideboaroger-dotcom/radiovdb/main/vdb.mp4" }
+    { "tipo": "foto", "nome": "noivos", "src": "noivos.png" }
   ]
 }
