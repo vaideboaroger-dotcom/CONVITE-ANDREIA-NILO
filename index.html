@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Andréia & Nilo — Casamento</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=Montserrat:wght@300;400;600;700&display=swap" rel="stylesheet">
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; }
+  html, body { height:100%; }
+  body {
+    font-family:'Montserrat', sans-serif;
+    background: linear-gradient(160deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+    color:#fff;
+    min-height:100vh;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    padding:20px;
+    overflow-x:hidden;
+  }
+  .convite {
+    max-width:480px;
+    width:100%;
+    background: rgba(255,255,255,0.06);
+    border:1px solid rgba(255,255,255,0.15);
+    border-radius:24px;
+    padding:40px 28px;
+    text-align:center;
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    box-shadow: 0 20px 60px rgba(0,0,0,0.5);
+    animation: subir .8s ease;
+  }
+  @keyframes subir { from{opacity:0; transform:translateY(30px);} to{opacity:1; transform:translateY(0);} }
+  .coracao { font-size:2.2rem; margin-bottom:10px; }
+  .topo {
+    font-family:'Playfair Display', serif;
+    font-size:1rem;
+    letter-spacing:4px;
+    text-transform:uppercase;
+    color:#f4d03f;
+    margin-bottom:18px;
+  }
+  .nomes {
+    font-family:'Playfair Display', serif;
+    font-size:3rem;
+    font-weight:900;
+    line-height:1.1;
+    background: linear-gradient(135deg, #fff 0%, #f4d03f 100%);
+    -webkit-background-clip:text;
+    background-clip:text;
+    -webkit-text-fill-color:transparent;
+    margin-bottom:8px;
+  }
+  .e {
+    font-family:'Playfair Display', serif;
+    font-style:italic;
+    font-size:1.6rem;
+    color:#f4d03f;
+    margin:4px 0;
+  }
+  .data {
+    font-size:1.15rem;
+    font-weight:700;
+    letter-spacing:2px;
+    margin-top:20px;
+    color:#fff;
+  }
+  .hora {
+    font-size:.95rem;
+    color:rgba(255,255,255,.7);
+    margin-top:4px;
+    font-weight:400;
+  }
+  .divisor {
+    width:60px; height:2px;
+    background:linear-gradient(90deg, transparent, #f4d03f, transparent);
+    margin:24px auto;
+  }
+  .local-titulo {
+    font-size:.72rem;
+    letter-spacing:3px;
+    text-transform:uppercase;
+    color:rgba(255,255,255,.5);
+    margin-bottom:6px;
+  }
+  .local {
+    font-size:.95rem;
+    color:#fff;
+    font-weight:600;
+    line-height:1.5;
+  }
+  .local small {
+    display:block;
+    color:rgba(255,255,255,.6);
+    font-weight:400;
+    font-size:.82rem;
+    margin-top:4px;
+  }
+  .confirmar { margin-top:30px; }
+  .btn {
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:10px;
+    width:100%;
+    padding:16px;
+    border-radius:50px;
+    border:none;
+    font-family:'Montserrat', sans-serif;
+    font-size:1rem;
+    font-weight:700;
+    cursor:pointer;
+    text-decoration:none;
+    margin-bottom:12px;
+    transition: transform .15s, box-shadow .2s;
+  }
+  .btn:active { transform:scale(.97); }
+  .btn-sim {
+    background:linear-gradient(135deg, #25d366, #128c4a);
+    color:#fff;
+    box-shadow:0 8px 24px rgba(37,211,102,.4);
+  }
+  .btn-nao {
+    background:rgba(255,255,255,.08);
+    color:rgba(255,255,255,.85);
+    border:1px solid rgba(255,255,255,.15);
+  }
+  .btn i { font-style:normal; font-size:1.2rem; }
+  .rodape {
+    margin-top:24px;
+    font-size:.75rem;
+    color:rgba(255,255,255,.4);
+    letter-spacing:1px;
+  }
+  .btn:hover { filter:brightness(1.08); }
+</style>
+</head>
+<body>
+
+<div class="convite">
+  <div class="coracao">💍</div>
+  <div class="topo">Convite de Casamento</div>
+
+  <div class="nomes">Andréia</div>
+  <div class="e">&</div>
+  <div class="nomes">Nilo</div>
+
+  <div class="divisor"></div>
+
+  <div class="data">02 · 01 · 2027</div>
+  <div class="hora">Sábado, às 19h00</div>
+
+  <div class="divisor"></div>
+
+  <div class="local-titulo">Cerimônia</div>
+  <div class="local">
+    Igreja Nossa Senhora do Sagrado Coração
+    <small>Centro — Major Sales/RN</small>
+  </div>
+
+  <div class="divisor"></div>
+
+  <div class="local-titulo">Recepção</div>
+  <div class="local">
+    Água Lara
+  </div>
+
+  <div class="confirmar">
+    <a class="btn btn-sim"
+       href="https://wa.me/5512991677246?text=Ol%C3%A1!%20Confirmo%20minha%20presen%C3%A7a%20no%20casamento%20de%20Andr%C3%A9ia%20%26%20Nilo%20no%20dia%2002%2F01%2F2027.%20%F0%9F%8E%89"
+       target="_blank" rel="noopener">
+      <i>✅</i> Confirmar Presença
+    </a>
+
+    <a class="btn btn-nao"
+       href="https://wa.me/5512991677246?text=Ol%C3%A1!%20Infelizmente%20n%C3%A3o%20vou%20poder%20comparecer%20ao%20casamento%20de%20Andr%C3%A9ia%20%26%20Nilo.%20Parab%C3%A9ns%20ao%20casal!%20%F0%9F%92%9D"
+       target="_blank" rel="noopener">
+      <i>💌</i> Não vou poder ir
+    </a>
+  </div>
+
+  <div class="rodape">Sua presença é muito especial 💛</div>
+</div>
+
+</body>
+</html>
