@@ -154,7 +154,7 @@
       100% { background-position: 220% 0; }
     }
 
-    /* ===== VÍDEOS (se houver no JSON) ===== */
+    /* ===== VÍDEOS ===== */
     .videos-wrap {
       display:flex;
       gap:12px;
@@ -204,26 +204,33 @@
       animation: fadeIn 1.4s ease .2s both;
     }
 
-    .nomes {
+    /* NOMES NA MESMA LINHA */
+    .nomes-linha {
+      display:flex;
+      align-items:baseline;
+      justify-content:center;
+      flex-wrap:wrap;
+      gap:10px;
       font-family:'Playfair Display', serif;
-      font-size: clamp(2.4rem, 9vw, 3.8rem);
       font-weight:900;
       line-height:1.05;
-      background: linear-gradient(135deg, #fff 0%, #f4d03f 100%);
-      -webkit-background-clip:text;
-      background-clip:text;
-      -webkit-text-fill-color:transparent;
       margin-bottom:2px;
       animation: fadeIn 1.4s ease .35s both;
     }
 
-    .e {
-      font-family:'Playfair Display', serif;
+    .nomes-linha .nome {
+      font-size: clamp(2rem, 8vw, 3.2rem);
+      background: linear-gradient(135deg, #fff 0%, #f4d03f 100%);
+      -webkit-background-clip:text;
+      background-clip:text;
+      -webkit-text-fill-color:transparent;
+    }
+
+    .nomes-linha .e {
       font-style:italic;
-      font-size: clamp(1.6rem, 6vw, 2.2rem);
+      font-size: clamp(1.4rem, 5vw, 2rem);
       color:#f4d03f;
-      margin:0 0 2px;
-      animation: fadeIn 1.4s ease .5s both;
+      -webkit-text-fill-color:#f4d03f;
     }
 
     @keyframes fadeIn {
@@ -277,21 +284,31 @@
 
     .confirmar { margin-top:22px; }
 
+    /* BOTÕES LADO A LADO */
+    .botoes {
+      display:flex;
+      gap:10px;
+      justify-content:center;
+      flex-wrap:nowrap;
+    }
+
     .btn {
       display:flex;
       align-items:center;
       justify-content:center;
-      gap:12px;
-      width:100%;
-      padding:16px 18px;
+      gap:8px;
+      flex:1;
+      min-width:0;
+      padding:14px 10px;
       border-radius:60px;
       border:none;
       font-family:'Montserrat', sans-serif;
-      font-size:1rem;
+      font-size:clamp(.72rem, 2.6vw, .9rem);
       font-weight:700;
       cursor:pointer;
       text-decoration:none;
-      margin-bottom:12px;
+      text-align:center;
+      line-height:1.2;
       transition: transform .15s, box-shadow .2s, filter .2s;
     }
 
@@ -310,7 +327,7 @@
       border:1px solid rgba(255,255,255,.2);
     }
 
-    .btn i { font-style:normal; font-size:1.3rem; }
+    .btn i { font-style:normal; font-size:1.1rem; }
 
     .rodape {
       margin-top:16px;
@@ -324,7 +341,7 @@
       .foto-wrap { width:min(55vw, 200px); margin-bottom:12px; }
       .video-item { width:min(24vw, 80px); }
       .divisor { margin:14px auto; }
-      .btn { padding:14px; }
+      .btn { padding:12px 8px; }
     }
 
     @supports (height:100dvh) {
@@ -350,9 +367,12 @@
 
       <div class="topo">Convite de Casamento</div>
 
-      <div class="nomes">Andréia</div>
-      <div class="e">&</div>
-      <div class="nomes">Nilo</div>
+      <!-- NOMES NA MESMA LINHA -->
+      <div class="nomes-linha">
+        <span class="nome">Andréia</span>
+        <span class="e">&amp;</span>
+        <span class="nome">Nilo</span>
+      </div>
 
       <div class="divisor"></div>
 
@@ -374,18 +394,21 @@
         Água Lara
       </div>
 
+      <!-- BOTÕES LADO A LADO -->
       <div class="confirmar">
-        <a class="btn btn-sim"
-           href="https://wa.me/5585987828214?text=Ol%C3%A1!%20Confirmo%20minha%20presen%C3%A7a%20no%20casamento%20de%20Andr%C3%A9ia%20%26%20Nilo%20no%20dia%2002%2F01%2F2027.%20F0%9F%8E%89"
-           target="_blank" rel="noopener">
-          <i>✅</i> Confirmar Presença
-        </a>
+        <div class="botoes">
+          <a class="btn btn-sim"
+             href="https://wa.me/5585987828214?text=Ol%C3%A1!%20Confirmo%20minha%20presen%C3%A7a%20no%20casamento%20de%20Andr%C3%A9ia%20%26%20Nilo%20no%20dia%2002%2F01%2F2027.%20F0%9F%8E%89"
+             target="_blank" rel="noopener">
+            <i>✅</i> Confirmar
+          </a>
 
-        <a class="btn btn-nao"
-           href="https://wa.me/5585987828214?text=Ol%C3%A1!%20Infelizmente%20n%C3%A3o%20vou%20poder%20comparecer%20ao%20casamento%20de%20Andr%C3%A9ia%20%26%20Nilo.%20Parab%C3%A9ns%20ao%20casal!%20F0%9F%92%9D"
-           target="_blank" rel="noopener">
-          <i>💌</i> Não vou poder ir
-        </a>
+          <a class="btn btn-nao"
+             href="https://wa.me/5585987828214?text=Ol%C3%A1!%20Infelizmente%20n%C3%A3o%20vou%20poder%20comparecer%20ao%20casamento%20de%20Andr%C3%A9ia%20%26%20Nilo.%20Parab%C3%A9ns%20ao%20casal!%20F0%9F%92%9D"
+             target="_blank" rel="noopener">
+            <i>💌</i> Não vou
+          </a>
+        </div>
       </div>
 
       <div class="rodape">Sua presença é muito especial 💛</div>
@@ -410,7 +433,7 @@
             fotoImg.src = m.src;
             fotoImg.style.display = 'block';
             fotoImg.onerror = () => {
-              fotoImg.style.display = 'none'; // mantém o fallback A&N
+              fotoImg.style.display = 'none';
             };
           } else if (m.tipo === 'video') {
             const div = document.createElement('div');
@@ -441,7 +464,6 @@
       })
       .catch(err => {
         console.error('Erro ao carregar JSON:', err);
-        // fallback: tenta a foto local
         fotoImg.src = 'noivos.png';
         fotoImg.style.display = 'block';
         fotoImg.onerror = () => { fotoImg.style.display = 'none'; };
