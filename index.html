@@ -83,6 +83,9 @@
       animation: girarBorda 6s linear infinite, brilho 3s ease-in-out infinite;
       box-shadow: 0 0 30px rgba(244,208,63,0.45), 0 10px 40px rgba(0,0,0,0.55);
       transition: transform .4s ease;
+      display:flex;
+      align-items:center;
+      justify-content:center;
     }
 
     .foto-wrap:hover { transform: scale(1.04); }
@@ -106,6 +109,27 @@
       border:3px solid rgba(255,255,255,0.85);
       filter: contrast(1.05) saturate(1.1);
       animation: zoomSuave 12s ease-in-out infinite alternate;
+      position:relative;
+      z-index:1;
+    }
+
+    /* fallback: iniciais caso a imagem não carregue */
+    .foto-fallback {
+      position:absolute;
+      inset:6px;
+      border-radius:50%;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      font-family:'Playfair Display', serif;
+      font-size:clamp(2.6rem, 12vw, 4.2rem);
+      font-weight:900;
+      color:#f4d03f;
+      background: radial-gradient(circle at 30% 25%, rgba(244,208,63,0.25), rgba(15,52,96,0.9));
+      border:3px solid rgba(255,255,255,0.5);
+      z-index:0;
+      letter-spacing:2px;
+      text-shadow:0 2px 10px rgba(0,0,0,0.5);
     }
 
     @keyframes zoomSuave {
@@ -124,6 +148,7 @@
       animation: varredura 4.5s linear infinite;
       pointer-events:none;
       mix-blend-mode: screen;
+      z-index:2;
     }
 
     @keyframes varredura {
@@ -276,9 +301,11 @@
   <div class="fullscreen-wrapper">
     <div class="convite">
 
-      <!-- FOTO EM CÍRCULO -->
+      <!-- FOTO EM CÍRCULO COM FALLBACK -->
       <div class="foto-wrap">
-        <img src="nome noivos.png" alt="Andréia e Nilo">
+        <div class="foto-fallback">A&N</div>
+        <img src="noivos.png" alt="Andréia e Nilo"
+             onerror="this.style.display='none';">
       </div>
 
       <div class="topo">Convite de Casamento</div>
@@ -315,7 +342,7 @@
         </a>
 
         <a class="btn btn-nao"
-           href="https://wa.me/5585987828214?text=Ol%C3%A1!%20Infelizmente%20n%C3%A3o%20vou%20poder%20comparecer%20ao%20casamento%20de%20Andr%C3%A9ia%20%26%20Nilo.%20Parab%C3%A9ns%20ao%20casal!%20%F0%9F%92%9D"
+           href="https://wa.me/5585987828214?text=Ol%C3%A1!%20Infelizmente%20n%C3%A3o%20vou%20poder%20comparecer%20ao%20casamento%20de%20Andr%C3%A9ia%20%26%20Nilo.%20Parab%C3%A9ns%20ao%20casal!%20F0%9F%92%9D"
            target="_blank" rel="noopener">
           <i>💌</i> Não vou poder ir
         </a>
