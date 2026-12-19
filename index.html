@@ -70,12 +70,12 @@
       to   { opacity:1; transform:translateY(0); }
     }
 
-    /* ===== FOTO EM CÍRCULO COM EFEITO ===== */
+    /* ===== FOTO PRINCIPAL EM CÍRCULO ===== */
     .foto-wrap {
       position:relative;
       width:min(68vw, 260px);
       aspect-ratio:1/1;
-      margin:0 auto 18px auto;
+      margin:0 auto 14px auto;
       border-radius:50%;
       padding:6px;
       background: conic-gradient(from 0deg, #f4d03f, #fff8dc, #f4d03f, #b8860b, #f4d03f);
@@ -113,7 +113,6 @@
       z-index:1;
     }
 
-    /* fallback: iniciais caso a imagem não carregue */
     .foto-fallback {
       position:absolute;
       inset:6px;
@@ -137,7 +136,6 @@
       to   { transform: scale(1.07); }
     }
 
-    /* brilho diagonal passando pela foto */
     .foto-wrap::after {
       content:"";
       position:absolute;
@@ -154,6 +152,45 @@
     @keyframes varredura {
       0%   { background-position: -120% 0; }
       100% { background-position: 220% 0; }
+    }
+
+    /* ===== VÍDEOS (se houver no JSON) ===== */
+    .videos-wrap {
+      display:flex;
+      gap:12px;
+      justify-content:center;
+      margin:0 auto 14px auto;
+      flex-wrap:wrap;
+    }
+
+    .video-item {
+      width:min(28vw, 96px);
+      aspect-ratio:1/1;
+      border-radius:50%;
+      overflow:hidden;
+      border:2px solid rgba(244,208,63,0.8);
+      box-shadow:0 0 16px rgba(244,208,63,0.4);
+      background: rgba(0,0,0,0.25);
+      position:relative;
+    }
+
+    .video-item video {
+      width:100%;
+      height:100%;
+      object-fit:cover;
+      display:block;
+    }
+
+    .video-item .video-fallback {
+      position:absolute;
+      inset:0;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      font-size:1.2rem;
+      color:#f4d03f;
+      background: rgba(15,52,96,0.8);
+      z-index:0;
     }
 
     /* ===== TEXTOS ===== */
@@ -285,6 +322,7 @@
     @media (max-height:700px) {
       .convite { padding:26px 20px 30px; }
       .foto-wrap { width:min(55vw, 200px); margin-bottom:12px; }
+      .video-item { width:min(24vw, 80px); }
       .divisor { margin:14px auto; }
       .btn { padding:14px; }
     }
@@ -301,12 +339,14 @@
   <div class="fullscreen-wrapper">
     <div class="convite">
 
-      <!-- FOTO EM CÍRCULO COM FALLBACK -->
-      <div class="foto-wrap">
+      <!-- FOTO PRINCIPAL (vem do JSON) -->
+      <div class="foto-wrap" id="fotoWrap">
         <div class="foto-fallback">A&N</div>
-        <img src="noivos.png" alt="Andréia e Nilo"
-             onerror="this.style.display='none';">
+        <img id="fotoImg" alt="Andréia e Nilo" style="display:none;">
       </div>
+
+      <!-- VÍDEOS (se houver no JSON) -->
+      <div class="videos-wrap" id="videosWrap"></div>
 
       <div class="topo">Convite de Casamento</div>
 
@@ -351,5 +391,61 @@
       <div class="rodape">Sua presença é muito especial 💛</div>
     </div>
   </div>
+
+  <script>
+    // ===== URL DO JSON NO GITHUB =====
+    const JSON_URL = "https://raw.githubusercontent.com/vaideboaroger-dotcom/CONVITE-ANDREIA-NILO/refs/heads/main/midias.json";
+
+    const fotoWrap = document.getElementById('fotoWrap');
+    const fotoImg = document.getElementById('fotoImg');
+    const videosWrap = document.getElementById('videosWrap');
+
+    fetch(JSON_URL)
+      .then(res => res.json())
+      .then(dados => {
+        if (!dados || !Array.isArray(dados.medias)) return;
+
+        dados.medias.forEach((m) => {
+          if (m.tipo === 'foto') {
+            fotoImg.src = m.src;
+            fotoImg.style.display = 'block';
+            fotoImg.onerror = () => {
+              fotoImg.style.display = 'none'; // mantém o fallback A&N
+            };
+          } else if (m.tipo === 'video') {
+            const div = document.createElement('div');
+            div.className = 'video-item';
+
+            const fallback = document.createElement('div');
+            fallback.className = 'video-fallback';
+            fallback.textContent = '🎬';
+
+            const v = document.createElement('video');
+            v.src = m.src;
+            v.autoplay = true;
+            v.muted = true;
+            v.loop = true;
+            v.playsInline = true;
+            v.setAttribute('playsinline', '');
+            v.setAttribute('webkit-playsinline', '');
+
+            v.addEventListener('error', () => {
+              v.style.display = 'none';
+            });
+
+            div.appendChild(fallback);
+            div.appendChild(v);
+            videosWrap.appendChild(div);
+          }
+        });
+      })
+      .catch(err => {
+        console.error('Erro ao carregar JSON:', err);
+        // fallback: tenta a foto local
+        fotoImg.src = 'noivos.png';
+        fotoImg.style.display = 'block';
+        fotoImg.onerror = () => { fotoImg.style.display = 'none'; };
+      });
+  </script>
 </body>
 </html>
