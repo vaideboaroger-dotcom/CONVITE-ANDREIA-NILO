@@ -284,7 +284,7 @@
 
     .confirmar { margin-top:22px; }
 
-    /* BOTÕES EMPILHADOS (um em cima do outro) */
+    /* BOTÕES EMPILHADOS */
     .botoes {
       display:flex;
       flex-direction:column;
@@ -391,17 +391,17 @@
         Água Lara
       </div>
 
-      <!-- BOTÕES EMPILHADOS COM FRASES COMPLETAS -->
+      <!-- BOTÕES EMPILHADOS -->
       <div class="confirmar">
         <div class="botoes">
-          <a class="btn btn-sim"
-             href="https://wa.me/5585987828214?text=Ol%C3%A1!%20Confirmo%20minha%20presen%C3%A7a%20no%20casamento%20de%20Andr%C3%A9ia%20%26%20Nilo%20no%20dia%2002%2F01%2F2027.%20F0%9F%8E%89"
+          <a class="btn btn-sim" id="btnSim"
+             href="https://wa.me/5585987828214?text=Ol%C3%A1!%20Confirmo%20minha%20presen%C3%A7a%20no%20casamento%20de%20Andr%C3%A9ia%20%26%20Nilo%20no%20dia%2002%2F01%2F2027.%20%F0%9F%8E%89"
              target="_blank" rel="noopener">
             <i>✅</i> Confirmar Presença
           </a>
 
-          <a class="btn btn-nao"
-             href="https://wa.me/5585987828214?text=Ol%C3%A1!%20Infelizmente%20n%C3%A3o%20vou%20poder%20comparecer%20ao%20casamento%20de%20Andr%C3%A9ia%20%26%20Nilo.%20Parab%C3%A9ns%20ao%20casal!%20F0%9F%92%9D"
+          <a class="btn btn-nao" id="btnNao"
+             href="https://wa.me/5585987828214?text=Ol%C3%A1!%20Infelizmente%20n%C3%A3o%20vou%20poder%20comparecer%20ao%20casamento%20de%20Andr%C3%A9ia%20%26%20Nilo.%20Parab%C3%A9ns%20ao%20casal!%20%F0%9F%92%9D"
              target="_blank" rel="noopener">
             <i>💌</i> Não vou poder ir
           </a>
@@ -413,7 +413,19 @@
   </div>
 
   <script>
-    // ===== URL DO JSON NO GITHUB =====
+    // ===== 1) LINKS DO WHATSAPP (garantia total de codificação) =====
+    const NUMERO_WHATS = "5585987828214";
+
+    const msgSim = "Olá! Confirmo minha presença no casamento de Andréia & Nilo no dia 02/01/2027. 🎉";
+    const msgNao = "Olá! Infelizmente não vou poder comparecer ao casamento de Andréia & Nilo. Parabéns ao casal! 💝";
+
+    document.getElementById('btnSim').href =
+      `https://wa.me/${NUMERO_WHATS}?text=${encodeURIComponent(msgSim)}`;
+
+    document.getElementById('btnNao').href =
+      `https://wa.me/${NUMERO_WHATS}?text=${encodeURIComponent(msgNao)}`;
+
+    // ===== 2) JSON DAS MÍDIAS =====
     const JSON_URL = "https://raw.githubusercontent.com/vaideboaroger-dotcom/CONVITE-ANDREIA-NILO/refs/heads/main/midias.json";
 
     const fotoWrap = document.getElementById('fotoWrap');
