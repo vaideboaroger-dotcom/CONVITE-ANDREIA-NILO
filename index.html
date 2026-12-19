@@ -284,31 +284,28 @@
 
     .confirmar { margin-top:22px; }
 
-    /* BOTÕES LADO A LADO */
+    /* BOTÕES EMPILHADOS (um em cima do outro) */
     .botoes {
       display:flex;
-      gap:10px;
+      flex-direction:column;
+      gap:12px;
       justify-content:center;
-      flex-wrap:nowrap;
     }
 
     .btn {
       display:flex;
       align-items:center;
       justify-content:center;
-      gap:8px;
-      flex:1;
-      min-width:0;
-      padding:14px 10px;
+      gap:12px;
+      width:100%;
+      padding:16px 18px;
       border-radius:60px;
       border:none;
       font-family:'Montserrat', sans-serif;
-      font-size:clamp(.72rem, 2.6vw, .9rem);
+      font-size:1rem;
       font-weight:700;
       cursor:pointer;
       text-decoration:none;
-      text-align:center;
-      line-height:1.2;
       transition: transform .15s, box-shadow .2s, filter .2s;
     }
 
@@ -327,7 +324,7 @@
       border:1px solid rgba(255,255,255,.2);
     }
 
-    .btn i { font-style:normal; font-size:1.1rem; }
+    .btn i { font-style:normal; font-size:1.3rem; }
 
     .rodape {
       margin-top:16px;
@@ -341,7 +338,7 @@
       .foto-wrap { width:min(55vw, 200px); margin-bottom:12px; }
       .video-item { width:min(24vw, 80px); }
       .divisor { margin:14px auto; }
-      .btn { padding:12px 8px; }
+      .btn { padding:14px; }
     }
 
     @supports (height:100dvh) {
@@ -394,19 +391,19 @@
         Água Lara
       </div>
 
-      <!-- BOTÕES LADO A LADO -->
+      <!-- BOTÕES EMPILHADOS COM FRASES COMPLETAS -->
       <div class="confirmar">
         <div class="botoes">
           <a class="btn btn-sim"
              href="https://wa.me/5585987828214?text=Ol%C3%A1!%20Confirmo%20minha%20presen%C3%A7a%20no%20casamento%20de%20Andr%C3%A9ia%20%26%20Nilo%20no%20dia%2002%2F01%2F2027.%20F0%9F%8E%89"
              target="_blank" rel="noopener">
-            <i>✅</i> Confirmar
+            <i>✅</i> Confirmar Presença
           </a>
 
           <a class="btn btn-nao"
              href="https://wa.me/5585987828214?text=Ol%C3%A1!%20Infelizmente%20n%C3%A3o%20vou%20poder%20comparecer%20ao%20casamento%20de%20Andr%C3%A9ia%20%26%20Nilo.%20Parab%C3%A9ns%20ao%20casal!%20F0%9F%92%9D"
              target="_blank" rel="noopener">
-            <i>💌</i> Não vou
+            <i>💌</i> Não vou poder ir
           </a>
         </div>
       </div>
