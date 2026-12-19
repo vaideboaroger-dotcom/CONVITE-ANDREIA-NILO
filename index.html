@@ -6,45 +6,36 @@
   <title>Andréia & Nilo — Casamento</title>
   <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=Montserrat:wght@300;400;600;700&display=swap" rel="stylesheet">
   <style>
-    /* reset + full screen base */
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-    }
+    * { margin:0; padding:0; box-sizing:border-box; }
 
     html, body {
-      width: 100%;
-      height: 100%;
-      min-height: 100vh;
-      min-height: 100dvh;
-      margin: 0;
-      padding: 0;
-      overflow-x: hidden;
+      width:100%;
+      height:100%;
+      min-height:100vh;
+      min-height:100dvh;
+      overflow-x:hidden;
     }
 
     body {
-      font-family: 'Montserrat', sans-serif;
+      font-family:'Montserrat', sans-serif;
       background: linear-gradient(160deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
       background-attachment: fixed;
-      color: #fff;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 0;
-      width: 100%;
-      height: 100%;
+      color:#fff;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      width:100%;
+      height:100%;
     }
 
     .fullscreen-wrapper {
-      width: 100%;
-      height: 100%;
-      min-height: 100dvh;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 16px;
-      margin: 0;
+      width:100%;
+      height:100%;
+      min-height:100dvh;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      padding:16px;
       padding-top: env(safe-area-inset-top, 0px);
       padding-bottom: env(safe-area-inset-bottom, 0px);
       padding-left: env(safe-area-inset-left, 0px);
@@ -52,200 +43,231 @@
     }
 
     .convite {
-      max-width: 600px;
-      width: 100%;
-      max-height: 98vh;
-      overflow-y: auto;
-      background: rgba(255, 255, 255, 0.06);
-      border: 1px solid rgba(255, 255, 255, 0.15);
-      border-radius: 28px;
-      padding: 40px 24px;
-      text-align: center;
+      max-width:600px;
+      width:100%;
+      max-height:98vh;
+      overflow-y:auto;
+      background: rgba(255,255,255,0.06);
+      border:1px solid rgba(255,255,255,0.15);
+      border-radius:28px;
+      padding:36px 24px 40px;
+      text-align:center;
       backdrop-filter: blur(14px);
       -webkit-backdrop-filter: blur(14px);
-      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.6);
-      animation: subir 0.8s ease;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.6);
+      animation: subir .9s ease;
       scrollbar-width: thin;
-      scrollbar-color: #f4d03f rgba(255,255,255,0.1);
+      scrollbar-color:#f4d03f rgba(255,255,255,0.1);
+      position:relative;
     }
 
-    .convite::-webkit-scrollbar {
-      width: 5px;
-    }
-    .convite::-webkit-scrollbar-track {
-      background: rgba(255,255,255,0.05);
-      border-radius: 10px;
-    }
-    .convite::-webkit-scrollbar-thumb {
-      background: #f4d03f;
-      border-radius: 10px;
-    }
+    .convite::-webkit-scrollbar { width:5px; }
+    .convite::-webkit-scrollbar-track { background:rgba(255,255,255,0.05); border-radius:10px; }
+    .convite::-webkit-scrollbar-thumb { background:#f4d03f; border-radius:10px; }
 
     @keyframes subir {
-      from {
-        opacity: 0;
-        transform: translateY(20px);
-      }
-      to {
-        opacity: 1;
-        transform: translateY(0);
-      }
+      from { opacity:0; transform:translateY(24px); }
+      to   { opacity:1; transform:translateY(0); }
     }
 
-    .coracao {
-      font-size: 2.4rem;
-      margin-bottom: 6px;
-      line-height: 1;
+    /* ===== FOTO EM CÍRCULO COM EFEITO ===== */
+    .foto-wrap {
+      position:relative;
+      width:min(68vw, 260px);
+      aspect-ratio:1/1;
+      margin:0 auto 18px auto;
+      border-radius:50%;
+      padding:6px;
+      background: conic-gradient(from 0deg, #f4d03f, #fff8dc, #f4d03f, #b8860b, #f4d03f);
+      background-size:300% 300%;
+      animation: girarBorda 6s linear infinite, brilho 3s ease-in-out infinite;
+      box-shadow: 0 0 30px rgba(244,208,63,0.45), 0 10px 40px rgba(0,0,0,0.55);
+      transition: transform .4s ease;
     }
 
+    .foto-wrap:hover { transform: scale(1.04); }
+
+    @keyframes girarBorda {
+      0%   { background-position:0% 50%; }
+      100% { background-position:300% 50%; }
+    }
+
+    @keyframes brilho {
+      0%,100% { box-shadow:0 0 26px rgba(244,208,63,0.40), 0 10px 40px rgba(0,0,0,0.55); }
+      50%     { box-shadow:0 0 46px rgba(244,208,63,0.85), 0 10px 50px rgba(0,0,0,0.65); }
+    }
+
+    .foto-wrap img {
+      width:100%;
+      height:100%;
+      object-fit:cover;
+      border-radius:50%;
+      display:block;
+      border:3px solid rgba(255,255,255,0.85);
+      filter: contrast(1.05) saturate(1.1);
+      animation: zoomSuave 12s ease-in-out infinite alternate;
+    }
+
+    @keyframes zoomSuave {
+      from { transform: scale(1); }
+      to   { transform: scale(1.07); }
+    }
+
+    /* brilho diagonal passando pela foto */
+    .foto-wrap::after {
+      content:"";
+      position:absolute;
+      inset:6px;
+      border-radius:50%;
+      background: linear-gradient(120deg, transparent 30%, rgba(255,255,255,0.35) 50%, transparent 70%);
+      background-size:250% 250%;
+      animation: varredura 4.5s linear infinite;
+      pointer-events:none;
+      mix-blend-mode: screen;
+    }
+
+    @keyframes varredura {
+      0%   { background-position: -120% 0; }
+      100% { background-position: 220% 0; }
+    }
+
+    /* ===== TEXTOS ===== */
     .topo {
-      font-family: 'Playfair Display', serif;
-      font-size: 0.9rem;
-      letter-spacing: 5px;
-      text-transform: uppercase;
-      color: #f4d03f;
-      margin-bottom: 14px;
+      font-family:'Playfair Display', serif;
+      font-size:.9rem;
+      letter-spacing:5px;
+      text-transform:uppercase;
+      color:#f4d03f;
+      margin-bottom:10px;
+      animation: fadeIn 1.4s ease .2s both;
     }
 
     .nomes {
-      font-family: 'Playfair Display', serif;
+      font-family:'Playfair Display', serif;
       font-size: clamp(2.4rem, 9vw, 3.8rem);
-      font-weight: 900;
-      line-height: 1.1;
+      font-weight:900;
+      line-height:1.05;
       background: linear-gradient(135deg, #fff 0%, #f4d03f 100%);
-      -webkit-background-clip: text;
-      background-clip: text;
-      -webkit-text-fill-color: transparent;
-      margin-bottom: 4px;
+      -webkit-background-clip:text;
+      background-clip:text;
+      -webkit-text-fill-color:transparent;
+      margin-bottom:2px;
+      animation: fadeIn 1.4s ease .35s both;
     }
 
     .e {
-      font-family: 'Playfair Display', serif;
-      font-style: italic;
+      font-family:'Playfair Display', serif;
+      font-style:italic;
       font-size: clamp(1.6rem, 6vw, 2.2rem);
-      color: #f4d03f;
-      margin: 0 0 4px 0;
+      color:#f4d03f;
+      margin:0 0 2px;
+      animation: fadeIn 1.4s ease .5s both;
+    }
+
+    @keyframes fadeIn {
+      from { opacity:0; transform:translateY(12px); }
+      to   { opacity:1; transform:translateY(0); }
     }
 
     .data {
       font-size: clamp(1rem, 4vw, 1.25rem);
-      font-weight: 700;
-      letter-spacing: 3px;
-      margin-top: 18px;
-      color: #fff;
+      font-weight:700;
+      letter-spacing:3px;
+      margin-top:16px;
+      color:#fff;
     }
 
     .hora {
-      font-size: clamp(0.85rem, 3vw, 1rem);
-      color: rgba(255, 255, 255, 0.75);
-      margin-top: 4px;
-      font-weight: 400;
+      font-size: clamp(.85rem, 3vw, 1rem);
+      color:rgba(255,255,255,.75);
+      margin-top:4px;
+      font-weight:400;
     }
 
     .divisor {
-      width: 70px;
-      height: 2px;
+      width:70px; height:2px;
       background: linear-gradient(90deg, transparent, #f4d03f, transparent);
-      margin: 20px auto;
+      margin:18px auto;
     }
 
     .local-titulo {
-      font-size: 0.7rem;
-      letter-spacing: 3px;
-      text-transform: uppercase;
-      color: rgba(255, 255, 255, 0.55);
-      margin-bottom: 4px;
+      font-size:.7rem;
+      letter-spacing:3px;
+      text-transform:uppercase;
+      color:rgba(255,255,255,.55);
+      margin-bottom:4px;
     }
 
     .local {
-      font-size: clamp(0.9rem, 3.5vw, 1.05rem);
-      color: #fff;
-      font-weight: 600;
-      line-height: 1.5;
+      font-size: clamp(.9rem, 3.5vw, 1.05rem);
+      color:#fff;
+      font-weight:600;
+      line-height:1.5;
     }
 
     .local small {
-      display: block;
-      color: rgba(255, 255, 255, 0.65);
-      font-weight: 400;
-      font-size: 0.8rem;
-      margin-top: 2px;
+      display:block;
+      color:rgba(255,255,255,.65);
+      font-weight:400;
+      font-size:.8rem;
+      margin-top:2px;
     }
 
-    .confirmar {
-      margin-top: 24px;
-    }
+    .confirmar { margin-top:22px; }
 
     .btn {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 12px;
-      width: 100%;
-      padding: 16px 18px;
-      border-radius: 60px;
-      border: none;
-      font-family: 'Montserrat', sans-serif;
-      font-size: 1rem;
-      font-weight: 700;
-      cursor: pointer;
-      text-decoration: none;
-      margin-bottom: 12px;
-      transition: transform 0.15s, box-shadow 0.2s, filter 0.2s;
-      background: rgba(255,255,255,0.1);
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      gap:12px;
+      width:100%;
+      padding:16px 18px;
+      border-radius:60px;
+      border:none;
+      font-family:'Montserrat', sans-serif;
+      font-size:1rem;
+      font-weight:700;
+      cursor:pointer;
+      text-decoration:none;
+      margin-bottom:12px;
+      transition: transform .15s, box-shadow .2s, filter .2s;
     }
 
-    .btn:active {
-      transform: scale(0.97);
-    }
-
-    .btn:hover {
-      filter: brightness(1.08);
-    }
+    .btn:active { transform:scale(.97); }
+    .btn:hover  { filter:brightness(1.08); }
 
     .btn-sim {
       background: linear-gradient(135deg, #25d366, #128c4a);
-      color: #fff;
-      box-shadow: 0 8px 24px rgba(37, 211, 102, 0.45);
+      color:#fff;
+      box-shadow:0 8px 24px rgba(37,211,102,.45);
     }
 
     .btn-nao {
-      background: rgba(255, 255, 255, 0.08);
-      color: rgba(255, 255, 255, 0.9);
-      border: 1px solid rgba(255, 255, 255, 0.2);
+      background: rgba(255,255,255,.08);
+      color:rgba(255,255,255,.9);
+      border:1px solid rgba(255,255,255,.2);
     }
 
-    .btn i {
-      font-style: normal;
-      font-size: 1.3rem;
-    }
+    .btn i { font-style:normal; font-size:1.3rem; }
 
     .rodape {
-      margin-top: 18px;
-      font-size: 0.78rem;
-      color: rgba(255, 255, 255, 0.45);
-      letter-spacing: 1px;
+      margin-top:16px;
+      font-size:.78rem;
+      color:rgba(255,255,255,.45);
+      letter-spacing:1px;
     }
 
-    @media (max-height: 700px) {
-      .convite {
-        padding: 28px 20px;
-      }
-      .coracao {
-        font-size: 2rem;
-      }
-      .divisor {
-        margin: 14px auto;
-      }
-      .btn {
-        padding: 14px;
-      }
+    @media (max-height:700px) {
+      .convite { padding:26px 20px 30px; }
+      .foto-wrap { width:min(55vw, 200px); margin-bottom:12px; }
+      .divisor { margin:14px auto; }
+      .btn { padding:14px; }
     }
 
-    @supports (height: 100dvh) {
+    @supports (height:100dvh) {
       body, .fullscreen-wrapper {
-        height: 100dvh;
-        min-height: 100dvh;
+        height:100dvh;
+        min-height:100dvh;
       }
     }
   </style>
@@ -253,7 +275,12 @@
 <body>
   <div class="fullscreen-wrapper">
     <div class="convite">
-      <div class="coracao">💍</div>
+
+      <!-- FOTO EM CÍRCULO -->
+      <div class="foto-wrap">
+        <img src="nome noivos.jpeg" alt="Andréia e Nilo">
+      </div>
+
       <div class="topo">Convite de Casamento</div>
 
       <div class="nomes">Andréia</div>
@@ -263,7 +290,7 @@
       <div class="divisor"></div>
 
       <div class="data">02 · 01 · 2027</div>
-      <div class="hora">Sábado, às 19h00</div>
+      <div class="hora">Sábado, às 17h00</div>
 
       <div class="divisor"></div>
 
